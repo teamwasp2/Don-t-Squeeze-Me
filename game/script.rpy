@@ -54,9 +54,9 @@ transform budew(x, y):
 
 transform ragepos:
     nearest True
-    zoom 1.0
+    zoom 2.0
     anchor (0.0, 0.0)
-    pos (20, 20)
+    pos (0, 0)
 
 transform badgepop(size=1.0):
     nearest True
@@ -144,7 +144,7 @@ label clubhub:
 
 label literr:
 
-    scene classliterature at mawile(2)
+    scene classliterature at mawile(2.2)
     with dissolve
     play music edebimusic
 
@@ -163,10 +163,6 @@ label literr:
     o "Tell me, what kind of stories make your heart beat faster?"
 
     menu:
-        "The ones where the main character finally learns to breathe without counting the seconds.":
-            $ grrchange(-1)
-            play sound clock_click
-            "Nice!"
 
         "I've spent more time reading the spaces between the lines than the actual words.":
             o "On god I have no idea what that means but I liked the way you speak. It is unpredictable and..."
@@ -181,6 +177,11 @@ label literr:
 
         "The ones with... I dunno... kissin and stuff?":
             o "{size=-5}{i}Predictable to be honest.{/i}{/size}"
+
+        "The ones where the main character finally learns to breathe without counting the seconds.":
+            $ grrchange(-1)
+            play sound clock_click
+            "Nice!"
 
     if anger >= ragemax:
         jump gameover
@@ -310,9 +311,6 @@ label literr:
             play sound clock_click
             o "It can be about anything you want! Welcome to the Literature Club!"
 
-        "I'll take the notebook. No promises about the writing part.":
-            o "An empty page is still a page! Welcome aboard!"
-
         "Fine. Just don't turn my sad stories into happy ones.":
             $ grrchange(1)
             play sound clock_click
@@ -323,6 +321,10 @@ label literr:
             play sound clock_click
             o "Oh! Well... at least now you know where the door is! That's something to be glad about!"
             m "STOP FINDING SOMETHING TO BE GLAD ABOUT!"
+
+        "I'll take the notebook. No promises about the writing part.":
+            o "An empty page is still a page! Welcome aboard!"
+
 
     if anger >= ragemax:
         jump gameover
@@ -342,7 +344,7 @@ label photographyclub:
 
     play music photom
 
-    scene photoroom at mawile(2)
+    scene photoroom at mawile(2.2)
     with dissolve
 
 
@@ -409,15 +411,10 @@ label photographyclub:
         "Sorry, the hallway light is just super bright. Cool ladybug photo, though.":
             $ grrchange(-1)
             play sound clock_click
-            st "Right?! Took me forty-five minutes on my stomach to get that angle!"
+            st "Right?! Took me 45 minutes on my stomach to get that angle!"
 
         "I just have one of those faces. And yeah, cameras catch a lot of detail.":
             st "Resting intense face! Great for moody black and white portraits!"
-
-        "Maybe because you're shoving a photo two inches from my nose.":
-            $ grrchange(1)
-            play sound clock_click
-            st "Oops, my bad! Got carried away by the composition!"
 
         "Stop narrating me like I'm on a nature documentary!":
             $ grrchange(2)
@@ -425,6 +422,11 @@ label photographyclub:
             st "Fascinating! Vocal protest when cornered! Click!"
             with Fade(0.1, 0.0, 0.5, color="#fff")
             m "DID YOU JUST TAKE A PICTURE OF ME?!"
+
+        "Maybe because you're shoving a photo two inches from my nose.":
+            $ grrchange(1)
+            play sound clock_click
+            st "Oops, my bad! Got carried away by the composition!"
 
     if anger >= ragemax:
         jump gameover
@@ -492,6 +494,12 @@ label photographyclub:
             play sound clock_click
             st "Deal! Welcome to the club! Let's go hunt for cool shadows!"
 
+        "Keep your camera! I'm done being a specimen on your roll of film!":
+            $ anger = ragemax
+            play sound clock_click
+            st "Aww, the rare specimen escaped into the wild! Wait, come back!"
+            m "DELETE THOSE PHOTOS!"
+
         "I'll take the strap, just no flash photography in my face.":
             st "Cross my heart! Natural light only!"
 
@@ -499,12 +507,6 @@ label photographyclub:
             $ grrchange(1)
             play sound clock_click
             st "No promises! You have very beetle-like charisma!"
-
-        "Keep your camera! I'm done being a specimen on your roll of film!":
-            $ anger = ragemax    # instant loss
-            play sound clock_click
-            st "Aww, the rare specimen escaped into the wild! Wait, come back!"
-            m "DELETE THOSE PHOTOS!"
 
     if anger >= ragemax:
         jump gameover
@@ -524,7 +526,7 @@ label sportsclub:
 
     play music sportsm
 
-    scene sportsaloon at mawile(2)
+    scene sportsaloon at mawile(2.2)
     with dissolve
 
     m "..."
@@ -562,24 +564,25 @@ label sportsclub:
     p "Careful not to blink! The wind from that pass might blow you straight back into the hallway! Look, we play hard in here. Why would I let someone join who looks like they'd pass out after one lap?"
 
     menu:
-        "I might not be the fastest, but I'm willing to put in the work and learn.":
-            $ grrchange(-1)
-            play sound clock_click
-            p "Yeah, yeah, everyone says that until we start doing sprints."
-
-        "I'm not trying to be the star player. I just want to hang out and help where I can.":
-            p "We already have a water boy, pal. Try again."
 
         "Maybe give me five minutes on the court before deciding what I can and can't do?":
             $ grrchange(1)
             play sound clock_click
             p "Five minutes? Bro, you look winded just standing there."
 
+        "I'm not trying to be the star player. I just want to hang out and help where I can.":
+            p "We already have a water boy, pal. Try again."
+
         "Keep bragging like that and let's see how fast you run when I'm chasing you!":
             $ grrchange(2)
             play sound clock_click
             p "Whoa, chill out! Nobody wants a foul before the game even starts!"
             m "I'm NOT mad! Why does everyone keep telling me to chill?!"
+
+        "I might not be the fastest, but I'm willing to put in the work and learn.":
+            $ grrchange(-1)
+            play sound clock_click
+            p "Yeah, yeah, everyone says that until we start doing sprints."
 
     if anger >= ragemax:
         jump gameover
@@ -603,6 +606,12 @@ label sportsclub:
             play sound clock_click
             w "Tell me about it! Once you get past the ego, he's mostly harmless, I promise."
 
+        "I came here to make friends, not get roasted by a guy in sweatbands!":
+            $ grrchange(2)
+            play sound clock_click
+            w "I totally get it! Take a deep breath, you don't have to prove anything to him."
+            m "(Okay... she's actually nice. Calm down, calm down.)"
+
         "I've dealt with worse. Just trying to survive my club hunting tour.":
             w "Haha, club hunting can be brutal! You definitely picked the loudest stop on the map."
 
@@ -610,12 +619,6 @@ label sportsclub:
             $ grrchange(1)
             play sound clock_click
             w "Only when he's holding a basketball. Which is... okay, yeah, pretty much always."
-
-        "I came here to make friends, not get roasted by a guy in sweatbands!":
-            $ grrchange(2)
-            play sound clock_click
-            w "I totally get it! Take a deep breath—you don't have to prove anything to him."
-            m "(Okay... she's actually nice. Calm down, calm down.)"
 
     if anger >= ragemax:
         jump gameover
@@ -654,9 +657,6 @@ label sportsclub:
             play sound clock_click
             w "Yay! See? Zero pressure, maximum good vibes!"
 
-        "I guess sitting on the bleachers and keeping score wouldn't be too bad.":
-            w "We desperately need someone who can actually count the score right!"
-
         "Only if the basketball guy agrees to keep his comments to himself.":
             $ grrchange(1)
             play sound clock_click
@@ -667,6 +667,9 @@ label sportsclub:
             play sound clock_click
             w "Haha, okay, fair! We can be a little deafening when we're hyped up."
             m "A little?!"
+
+        "I guess sitting on the bleachers and keeping score wouldn't be too bad.":
+            w "We desperately need someone who can actually count the score right!"
 
     if anger >= ragemax:
         jump gameover
@@ -690,16 +693,16 @@ label sportsclub:
             play sound clock_click
             p "Deal. Welcome to the squad, rookie. Try not to fall asleep on the bench!"
 
-        "Alright, I'll take the seat at the end of the bench.":
-            p "Works for me. Just hand me a water bottle during timeouts."
-
         "Fine, I'm in. Just don't expect me to wave pom-poms or cheer.":
             $ grrchange(1)
             play sound clock_click
             w "Don't worry, I've got the cheering covered for both of us! Welcome aboard!"
 
+        "Alright, I'll take the seat at the end of the bench.":
+            p "Works for me. Just hand me a water bottle during timeouts."
+
         "Hard pass! I didn't walk in here to be a benchwarmer for Mr. Ego!":
-            $ anger = ragemax    # instant loss
+            $ anger = ragemax
             play sound clock_click
             p "Whoa, somebody's overheating! Better get out of the gym before you pull a muscle!"
             m "I DON'T EVEN HAVE MUSCLES, I'M A FRUIT!"
@@ -723,7 +726,7 @@ label scienceclub:
 
     play music sciencem
 
-    scene lab at mawile(2)
+    scene lab at mawile(2.2)
     with dissolve
 
     m "..."
@@ -739,10 +742,6 @@ label scienceclub:
     m "My... kneecaps?!"
 
     menu:
-        "Uh, pretty sure gravity is still working just fine on me.":
-            $ grrchange(-1)
-            play sound clock_click
-            s "Fascinating! A non-reactive specimen! That makes you statistically rare!"
 
         "I wasn't really paying attention to the floor when I walked in.":
             s "Unobservant, yet brave! Classic lab assistant material!"
@@ -752,6 +751,12 @@ label scienceclub:
             play sound clock_click
             s "Ha! Jokes on you, I disconnected the alarm last Tuesday!"
             m "(Why did I even open this door...)"
+
+        "Uh, pretty sure gravity is still working just fine on me.":
+            $ grrchange(-1)
+            play sound clock_click
+            s "Fascinating! A non-reactive specimen! That makes you statistically rare!"
+
 
     if anger >= ragemax:
         jump gameover
@@ -767,16 +772,16 @@ label scienceclub:
         "I'll wait to hear how the first volunteer sounds before trying it.":
             s "Smart! Always let someone else go first. That's basically the scientific method!"
 
-        "I really don't feel like sounding like a squeaky toy today.":
-            $ grrchange(1)
-            play sound clock_click
-            s "Aww, where's your sense of adventure? High-pitched yelling is hilarious!"
-
         "Stop messing with the air and just let me breathe normally!":
             $ grrchange(2)
             play sound clock_click
             s "Ooh, look at that vocal projection! Your lung capacity is off the charts!"
             m "I'm NOT a test subject!"
+
+        "I really don't feel like sounding like a squeaky toy today.":
+            $ grrchange(1)
+            play sound clock_click
+            s "Aww, where's your sense of adventure? High-pitched yelling is hilarious!"
 
     if anger >= ragemax:
         jump gameover
@@ -818,9 +823,6 @@ label scienceclub:
             play sound clock_click
             s "Relatable! Imagine floating straight from bed to class. Pure efficiency!"
 
-        "Whichever one keeps all this dust floating around the room.":
-            s "That's just static charge from the toaster! You get used to it!"
-
         "Breaking physics sounds like a fast way to make a giant mess.":
             $ grrchange(1)
             play sound clock_click
@@ -832,6 +834,9 @@ label scienceclub:
             s "Whoa, careful! You're vibrating with so much static you might fry my equipment!"
             m "I'm gonna fry something in a second!"
 
+        "Whichever one keeps all this dust floating around the room.":
+            s "That's just static charge from the toaster! You get used to it!"
+
     if anger >= ragemax:
         jump gameover
 
@@ -840,13 +845,14 @@ label scienceclub:
     s "Every great lab needs a wild card. Someone who stays cool while the test tubes are bubbling over! If I put you in charge of our next mystery project, what's the first thing you'd test?"
 
     menu:
+
+        "Which labels are still readable after the smoke clears.":
+            s "Practical! Mystery jars are fun until nobody remembers which one is glue."
+
         "Whether the lid actually fits the jar before shaking it.":
             $ grrchange(-1)
             play sound clock_click
             s "Basic containment! Honestly, that alone would save us four mops a week!"
-
-        "Which labels are still readable after the smoke clears.":
-            s "Practical! Mystery jars are fun until nobody remembers which one is glue."
 
         "Where the nearest fire extinguisher is. Just in case.":
             $ grrchange(1)
@@ -871,13 +877,13 @@ label scienceclub:
             play sound clock_click
             s "Deal! Welcome to the club! Don't touch the glowing toaster!"
 
-        "I'll put the goggles on, but I'm keeping my hands in my pockets.":
-            s "Fair enough! Safety first. Well, safety third!"
-
         "Fine, just don't expect me to clap when something blows up.":
             $ grrchange(1)
             play sound clock_click
             s "No applause needed! A dramatic gasp works just fine!"
+
+        "I'll put the goggles on, but I'm keeping my hands in my pockets.":
+            s "Fair enough! Safety first. Well, safety third!"
 
         "Keep your melted goggles! I'm done being anyone's lab rat!":
             $ anger = ragemax 
@@ -903,7 +909,7 @@ label mathclub:
 
     play music mathsm
 
-    scene mathclass at mawile(2)
+    scene mathclass at mawile(2.2)
     with dissolve
 
 
@@ -941,11 +947,6 @@ label mathclub:
     k "Small talk is statistically useless. People bump into each other, make noise, and accomplish nothing. Why are you trying to join a perfectly quiet room?"
 
     menu:
-        "I just wanted to meet people and try something new.":
-            $ grrchange(-1)
-            play sound clock_click
-            k "An illogical hobby. Though... curiosity is how most formulas start."
-
         "I don't know, I was tired of sitting alone all day.":
             k "Fair. Sitting alone has zero variables. Very boring data."
 
@@ -960,19 +961,17 @@ label mathclub:
             k "Your volume is already a forty percent increase over our daily average."
             m "I'm NOT yelling! This is my normal voice!"
 
+        "I just wanted to meet people and try something new.":
+            $ grrchange(-1)
+            play sound clock_click
+            k "An illogical hobby. Though... curiosity is how most formulas start."
+
     if anger >= ragemax:
         jump gameover
 
     k "Most people here run on pure logic. You, however, look like you're two seconds away from snapping a pencil in half. Do you actually think things through, or do you just get mad when things go wrong?"
 
     menu:
-        "I'm trying to stay calm and think before I react. Mostly.":
-            $ grrchange(-1)
-            play sound clock_click
-            k "Self-awareness is a decent starting point. Better than nothing."
-
-        "Depends on the day. Sometimes the math just doesn't math.":
-            k "That is grammatically incorrect, yet surprisingly accurate."
 
         "I wouldn't get mad if people stopped analyzing my face!":
             $ grrchange(1)
@@ -984,6 +983,14 @@ label mathclub:
             play sound clock_click
             k "Threatening school property is a net negative. Calm down."
             m "I'm calm! Look how calm I am!"
+
+        "I'm trying to stay calm and think before I react. Mostly.":
+            $ grrchange(-1)
+            play sound clock_click
+            k "Self-awareness is a decent starting point. Better than nothing."
+
+        "Depends on the day. Sometimes the math just doesn't math.":
+            k "That is grammatically incorrect, yet surprisingly accurate."
 
     if anger >= ragemax:
         jump gameover
@@ -1000,15 +1007,15 @@ label mathclub:
         "Look, I'm already here, might as well see how it goes.":
             k "Sunk cost fallacy. Not very scientific, but common."
 
-        "I'm not stressed! Why does everyone keep saying that?!":
-            $ grrchange(1)
-            play sound clock_click
-            k "Your eyebrow is twitching at roughly three beats per second."
-
         "Maybe I just wanted to see if anyone here actually has a soul!":
             $ grrchange(2)
             play sound clock_click
             k "Souls cannot be measured. Therefore, irrelevant."
+
+        "I'm not stressed! Why does everyone keep saying that?!":
+            $ grrchange(1)
+            play sound clock_click
+            k "Your eyebrow is twitching at roughly three beats per second."
 
     if anger >= ragemax:
         jump gameover
@@ -1026,15 +1033,16 @@ label mathclub:
         "Erase one of the lines. Problem solved.":
             k "Cheating. Technically effective, though."
 
+        "I'd punch a hole straight through the wall and leave!":
+            $ grrchange(2)
+            play sound clock_click
+            k "Brute force. Zero elegance. Completely on-brand for you."
+
         "Why would a dot even go inside a stupid triangle?!":
             $ grrchange(1)
             play sound clock_click
             k "It's a hypothetical scenario. Do not argue with the geometry."
 
-        "I'd punch a hole straight through the wall and leave!":
-            $ grrchange(2)
-            play sound clock_click
-            k "Brute force. Zero elegance. Completely on-brand for you."
 
     if anger >= ragemax:
         jump gameover
@@ -1045,6 +1053,11 @@ label mathclub:
     k "Enough data. You can take the desk in the back corner, as long as you stay quiet and don't start any fights. Deal?"
 
     menu:
+        "Sure, as long as nobody bothers me first.":
+            $ grrchange(1)
+            play sound clock_click
+            k "Nobody here talks anyway. You'll be fine."
+
         "Deal. A quiet corner sounds great, actually.":
             $ grrchange(-1)
             play sound clock_click
@@ -1052,11 +1065,6 @@ label mathclub:
 
         "Fine by me. I'll just do my own thing over there.":
             k "Acceptable. Minimal interaction is ideal."
-
-        "Sure, as long as nobody bothers me first.":
-            $ grrchange(1)
-            play sound clock_click
-            k "Nobody here talks anyway. You'll be fine."
 
         "Keep your corner! I'm done taking orders from a human calculator!":
             $ grrchange(2)
