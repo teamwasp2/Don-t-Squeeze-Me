@@ -16,7 +16,6 @@ init python:
     ragemin = 1
     ragemax = 11
 
-    # öfke barı spriteları, sırayla 1'den 11'e
     ragesprites = [
         "rageclock1rage",
         "rageclock2rage",
@@ -107,13 +106,11 @@ label start:
     m "You know what, I will try to join them all."
     m "Who should i try to join first?"
 
-    play music music
     jump clubhub
 
 
 label clubhub:
 
-    show screen ragebar
 
     if len(visitedclubs) >= 5:
         jump gameend
@@ -121,22 +118,27 @@ label clubhub:
     menu:
         "Literature Club" if "literature" not in visitedclubs:
             $ visitedclubs.append("literature")
+            show screen ragebar
             jump literr
 
         "Sports Club" if "sports" not in visitedclubs:
             $ visitedclubs.append("sports")
+            show screen ragebar
             jump sportsclub
 
         "Maths Club" if "math" not in visitedclubs:
             $ visitedclubs.append("math")
+            show screen ragebar
             jump mathclub
 
         "Photography Club" if "photography" not in visitedclubs:
             $ visitedclubs.append("photography")
+            show screen ragebar
             jump photographyclub
 
         "Science Club" if "science" not in visitedclubs:
             $ visitedclubs.append("science")
+            show screen ragebar
             jump scienceclub
 
 
@@ -144,6 +146,7 @@ label literr:
 
     scene classliterature at mawile(2)
     with dissolve
+    play music edebimusic
 
     "..."
     m "I just hope literature stuff isn't boring."
@@ -330,10 +333,14 @@ label literr:
     hide badge
     with dissolve
 
+    stop music
+
     jump clubhub
 
 
 label photographyclub:
+
+    play music photom
 
     scene photoroom at mawile(2)
     with dissolve
@@ -342,7 +349,7 @@ label photographyclub:
     m "..."
     m "Okay, Photography Club. Just smiling and taking pictures. Nothing to get mad about."
 
-    show STRAWBERRY SPRITE at mawile(3.5), budew(320, 170)
+    show strawberry at mawile(3.5), budew(320, 170)
     with dissolve
 
     "Photography President suddenly drops into a crouch, aiming a massive zoom lens right at you."
@@ -508,10 +515,14 @@ label photographyclub:
     hide badge
     with dissolve
 
+    stop music
+
     jump clubhub
 
 
 label sportsclub:
+
+    play music sportsm
 
     scene sportsaloon at mawile(2)
     with dissolve
@@ -703,10 +714,14 @@ label sportsclub:
     hide badge
     with dissolve
 
+    stop music
+
     jump clubhub
 
 
 label scienceclub:
+
+    play music sciencem
 
     scene lab at mawile(2)
     with dissolve
@@ -879,10 +894,14 @@ label scienceclub:
     hide badge
     with dissolve
 
+    stop music
+
     jump clubhub
 
 
 label mathclub:
+
+    play music mathsm
 
     scene mathclass at mawile(2)
     with dissolve
@@ -1059,12 +1078,16 @@ label mathclub:
     hide badge
     with dissolve
 
+    stop music
+
     jump clubhub
 
 
 label gameover:
 
     hide screen ragebar
+
+    stop music
 
     scene blackscreen at mawile(10)
 
@@ -1078,6 +1101,8 @@ label gameover:
 label gameend:
 
     hide screen ragebar
+
+    stop music
 
     m "Well, today was a good day after all. I joined some fun clubs. I just hope this is  a new beginning..."
 
